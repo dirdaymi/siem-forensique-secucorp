@@ -1,8 +1,7 @@
 {
   "title": "Tableau de bord SOC — SecuCorp INC-2026-001",
-  "description": "Export du tableau de bord SOC Wazuh (livrable L3, Partie A4).\nVisualisations : authentifications, gravite, top IP sources, evenements par machine.\nTous les horodatages en UTC.",
+  "description": "Export Wazuh Dashboard (L3). Visualisations : authentifications, gravité, top IP sources, événements par machine, couverture MITRE, MTTD. Horodatages en UTC.",
   "created": "2026-12-15T00:00:00Z",
-  "updated": "2026-12-15T00:00:00Z",
   "panels": [
     {
       "id": "viz-01",
@@ -18,7 +17,7 @@
     {
       "id": "viz-02",
       "type": "pie",
-      "title": "Repartition des alertes par gravite (niveau Wazuh)",
+      "title": "Répartition alertes par gravité (niveau Wazuh)",
       "index_pattern": "wazuh-alerts-*",
       "query": "*",
       "group_by": "rule.level",
@@ -27,7 +26,7 @@
     {
       "id": "viz-03",
       "type": "table",
-      "title": "Top 10 adresses IP sources d'alertes",
+      "title": "Top 10 IP sources d'alertes",
       "index_pattern": "wazuh-alerts-*",
       "query": "*",
       "group_by": "source.ip",
@@ -38,7 +37,7 @@
     {
       "id": "viz-04",
       "type": "histogram",
-      "title": "Evenements par machine (host.name)",
+      "title": "Événements par machine (host.name)",
       "index_pattern": "wazuh-alerts-*",
       "query": "*",
       "group_by": "host.name",
@@ -49,7 +48,7 @@
     {
       "id": "viz-05",
       "type": "table",
-      "title": "Couverture MITRE ATT&CK — techniques detectees",
+      "title": "Couverture MITRE ATT&CK — techniques détectées",
       "index_pattern": "wazuh-alerts-*",
       "query": "rule.mitre_technique:*",
       "group_by": "rule.mitre_technique",
@@ -64,14 +63,13 @@
     {
       "id": "viz-06",
       "type": "single",
-      "title": "MTTD — delai de detection (premiere alerte - debut attaque)",
+      "title": "MTTD — délai de détection",
       "index_pattern": "wazuh-alerts-*",
       "query": "rule.level:>=10",
       "metric": "min(@timestamp)",
       "mitre": []
     }
   ],
-  "export_format": "json",
-  "source": "wazuh-dashboard (export sauvegarde, a regenerer avec les captures reelles)",
-  "proof_reference": "captures/PA4/PA4-*-01_siem_*.png"
+  "proof_reference": "captures/PA4/PA4-*-01_siem_*.png",
+  "note": "[A_COMPLETER_APRES_CAPTURE] Exporter ce JSON depuis Wazuh Dashboard après configuration réelle."
 }
